@@ -7,6 +7,8 @@
     <meta name="description" content="Explore book details on BookNest.">
     <title>Book Details | BookNest</title>
 
+    <meta name="theme-color" content="#ffffff">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -20,30 +22,36 @@
 </head>
 
 <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
     <header class="site-header">
         <div class="container header-content">
             <a href="index.html" class="logo">Book<span>Nest</span></a>
 
-            <nav id="main-nav" class="main-nav">
+            <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Toggle navigation"
+                aria-controls="main-nav" aria-expanded="false">
+                <span aria-hidden="true">☰</span>
+            </button>
+
+            <nav id="main-nav" class="main-nav" aria-label="Main navigation">
                 <a href="index.html">Home</a>
                 <a href="search.html">Discover</a>
                 <a href="library.html">My Library</a>
             </nav>
-
-            <button id="menu-toggle" class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false">
-                ☰
-            </button>
         </div>
     </header>
 
-    <main class="container details-page">
-        <a href="search.html" class="back-link">← Back to Discover</a>
+    <main id="main-content" class="container details-page">
+        <a href="search.html" class="back-link" aria-label="Return to book discovery">
+            <span aria-hidden="true">←</span> Back to Discover
+        </a>
 
-        <p id="details-message" aria-live="polite">
+        <p id="details-message" role="status" aria-live="polite" aria-atomic="true">
             Loading book details...
         </p>
 
-        <section id="book-details" class="book-details-layout"></section>
+        <section id="book-details" class="book-details-layout" aria-label="Book information">
+        </section>
     </main>
 
     <footer class="site-footer">

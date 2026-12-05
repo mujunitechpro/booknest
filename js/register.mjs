@@ -1,4 +1,5 @@
 import { registerUser } from "./services/auth.mjs";
+import "./Navigation.mjs";
 
 // Page elements
 const registerForm = document.querySelector("#register-form");
@@ -16,58 +17,90 @@ if (currentYear) {
     currentYear.textContent = new Date().getFullYear();
 }
 
-// Mobile navigation
-const menuToggle = document.querySelector("#menu-toggle");
-const mainNav = document.querySelector("#main-nav");
+// Check required registration elements
+if (
+    !registerForm ||
+    !fullNameInput ||
+    !emailInput ||
+    !passwordInput ||
+    !confirmPasswordInput ||
+    !message ||
+    !registerButton
+) {
+    console.error("Registration form elements could not be found.");
 
-menuToggle?.addEventListener("click", () => {
-    const isOpen = mainNav?.classList.toggle("show") ?? false;
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
-});
+} else {
 
-// Handle registration
-registerForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
+    // Handle registration
+    registerForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
 
-    const fullName = fullNameInput.value.trim();
-    const email = emailInput.value.trim();
-    const password = passwordInput.value;
-    const confirmPassword = confirmPasswordInput.value;
+        const fullName = fullNameInput.value.trim();
+        const email = emailInput.value.trim().toLowerCase();
+        const password = passwordInput.value;
+        const confirmPassword = confirmPasswordInput.value;
 
-    message.textContent = "";
+        message.textContent = "";
 
-    // Check password confirmation
-    if (password !== confirmPassword) {
-        message.textContent = "Your passwords do not match.";
-        confirmPasswordInput.focus();
-        return;
-    }
-
-    // Prevent repeated submissions
-    registerButton.disabled = true;
-    registerButton.textContent = "Creating Account...";
-
-    try {
-        const data = await registerUser(fullName, email, password);
-
-        if (data.session) {
-            message.textContent =
-                "Your account has been created successfully! You can now log in.";
-        } else {
-            message.textContent =
-                "Registration successful! Please check your email and confirm your account before logging in.";
+        // Validate required fields
+        if (!fullName || !email || !password || !confirmPassword) {
+            message.textContent = "Please complete all required fields.";
+            return;
         }
 
-        registerForm.reset();
+        // Validate name
+        if (fullName.length < 2) {
+            message.textContent = "Please enter your full name.";
+            fullNameInput.focus();
+            return;
+        }
 
-    } catch (error) {
-        console.error("Registration error:", error);
+        // Validate password length
+        if (password.length < 6) {
+            message.textContent =
+                "Your password must contain at least 6 characters.";
+            passwordInput.focus();
+            return;
+        }
 
-        message.textContent =
-            error.message || "Registration failed. Please try again.";
+        // Check password confirmation
+        if (password !== confirmPassword) {
+            message.textContent = "Your passwords do not match.";
+            confirmPasswordInput.focus();
+            return;
+        }
 
-    } finally {
-        registerButton.disabled = false;
-        registerButton.textContent = "Create Account";
-    }
-});
+        // Prevent repeated submissions
+        registerButton.disabled = true;
+        registerButton.textContent = "Creating Account...";
+
+        try {
+            const data = await registerUser(fullName, email, password);
+
+            if (data.session) {
+                message.textContent =
+                    "Your account has been created successfully! You can now log in.";
+            } else {
+                message.textContent =
+                    "Registration successful! Please check your email and confirm your account before logging in.";
+            }
+
+            registerForm.reset();
+
+        } catch (error) {
+            console.error("Registration error:", error);
+
+            if (error.message?.toLowerCase().includes("already registered")) {
+                message.textContent =
+                    "An account with this email already exists. Please log in instead.";
+            } else {
+                message.textContent =
+                    error.message || "Registration failed. Please try again.";
+            }
+
+        } finally {
+            registerButton.disabled = false;
+            registerButton.textContent = "Create Account";
+        }
+    });
+}

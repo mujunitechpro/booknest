@@ -12,15 +12,18 @@
 </head>
 
 <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
     <header class="site-header">
         <div class="header-container">
             <a href="index.html" class="logo">BookNest</a>
 
-            <button id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
-                ☰
+            <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Toggle navigation"
+                aria-controls="main-nav" aria-expanded="false">
+                <span aria-hidden="true">☰</span>
             </button>
 
-            <nav id="main-nav" class="main-nav">
+            <nav id="main-nav" class="main-nav" aria-label="Main navigation">
                 <a href="index.html">Home</a>
                 <a href="search.html">Discover</a>
                 <a href="library.html">My Library</a>
@@ -29,10 +32,10 @@
         </div>
     </header>
 
-    <main class="auth-page">
-        <section class="auth-container">
+    <main id="main-content" class="auth-page">
+        <section class="auth-container" aria-labelledby="login-heading">
             <div class="auth-heading">
-                <h1>Welcome Back</h1>
+                <h1 id="login-heading">Welcome Back</h1>
                 <p>Log in to continue your reading journey.</p>
             </div>
 
@@ -40,16 +43,17 @@
                 <div class="form-group">
                     <label for="email">Email Address</label>
                     <input type="email" id="email" name="email" placeholder="Enter your email" autocomplete="email"
-                        required>
+                        aria-required="true" required>
                 </div>
 
                 <div class="form-group">
                     <label for="password">Password</label>
                     <input type="password" id="password" name="password" placeholder="Enter your password"
-                        autocomplete="current-password" required>
+                        autocomplete="current-password" aria-required="true" required>
                 </div>
 
-                <p id="login-message" class="auth-message" aria-live="polite"></p>
+                <p id="login-message" class="auth-message" role="status" aria-live="polite" aria-atomic="true">
+                </p>
 
                 <button type="submit" id="login-button" class="auth-button">
                     Log In

@@ -22,20 +22,23 @@
 
 <body>
 
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
     <header class="site-header">
         <div class="container navbar">
 
-            <a href="index.html" class="logo">
-                <span class="logo-icon">B</span>
+            <a href="index.html" class="logo" aria-label="BookNest homepage">
+                <span class="logo-icon" aria-hidden="true">B</span>
                 <span>Book<span class="logo-highlight">Nest</span></span>
             </a>
 
-            <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation menu" aria-expanded="false">
-                ☰
+            <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open navigation menu"
+                aria-controls="main-nav" aria-expanded="false">
+                <span aria-hidden="true">☰</span>
             </button>
 
-            <nav id="main-nav" class="main-nav">
-                <a href="index.html">Home</a>
+            <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+                <a href="index.html" aria-current="page">Home</a>
                 <a href="search.html">Discover</a>
                 <a href="library.html">My Library</a>
                 <a href="login.html">Login</a>
@@ -45,36 +48,39 @@
         </div>
     </header>
 
-    <main>
+    <main id="main-content">
+        <div id="logout-message" class="logout-message" role="status" aria-live="polite" hidden>
+        </div>
 
         <!-- HERO SECTION -->
-        <section class="hero">
+        <section class="hero" aria-labelledby="hero-heading">
             <div class="container hero-content">
 
                 <div class="hero-text">
                     <span class="eyebrow">WELCOME TO YOUR READING SPACE</span>
 
-                    <h1>Discover your next <span>favorite book.</span></h1>
+                    <h1 id="hero-heading">Discover your next <span>favorite book.</span></h1>
 
                     <p>
                         Find stories that inspire, knowledge that empowers,
                         and books that open new worlds.
                     </p>
 
-                    <form class="search-form" id="home-search">
-                        <input type="search" id="home-search-input" placeholder="Search books, authors or subjects..."
+                    <form class="search-form" id="home-search" role="search" aria-label="Search for books">
+                        <input type="search" id="home-search-input" name="search"
+                            placeholder="Search books, authors or subjects..."
                             aria-label="Search books, authors or subjects" required>
                         <button type="submit">Search</button>
                     </form>
 
-                    <div class="hero-note">
+                    <div class="hero-note" aria-label="Explore, discover and grow">
                         <span>Explore.</span>
                         <span>Discover.</span>
                         <span>Grow.</span>
                     </div>
                 </div>
 
-                <div class="hero-art">
+                <div class="hero-art" aria-hidden="true">
                     <div class="book-decoration book-one"></div>
                     <div class="book-decoration book-two"></div>
                     <div class="book-decoration book-three"></div>
@@ -88,13 +94,13 @@
         </section>
 
         <!-- CATEGORIES -->
-        <section class="section categories-section" id="categories">
+        <section class="section categories-section" id="categories" aria-labelledby="categories-heading">
             <div class="container">
 
                 <div class="section-heading">
                     <div>
                         <span class="eyebrow">EXPLORE YOUR INTERESTS</span>
-                        <h2>Browse Categories</h2>
+                        <h2 id="categories-heading">Browse Categories</h2>
                     </div>
                     <a href="search.html" class="text-link">Explore all books →</a>
                 </div>
@@ -102,37 +108,37 @@
                 <div class="category-grid">
 
                     <a href="search.html?category=fiction" class="category-card">
-                        <span>📖</span>
+                        <span aria-hidden="true">📖</span>
                         <h3>Fiction</h3>
                         <p>Stories and imagination</p>
                     </a>
 
                     <a href="search.html?category=business" class="category-card">
-                        <span>💼</span>
+                        <span aria-hidden="true">💼</span>
                         <h3>Business</h3>
                         <p>Ideas and entrepreneurship</p>
                     </a>
 
                     <a href="search.html?category=technology" class="category-card">
-                        <span>💻</span>
+                        <span aria-hidden="true">💻</span>
                         <h3>Technology</h3>
                         <p>Innovation and computing</p>
                     </a>
 
                     <a href="search.html?category=history" class="category-card">
-                        <span>🏛️</span>
+                        <span aria-hidden="true">🏛️</span>
                         <h3>History</h3>
                         <p>Discover the past</p>
                     </a>
 
                     <a href="search.html?category=science" class="category-card">
-                        <span>🔬</span>
+                        <span aria-hidden="true">🔬</span>
                         <h3>Science</h3>
                         <p>Explore the universe</p>
                     </a>
 
                     <a href="search.html?category=personal development" class="category-card">
-                        <span>🌱</span>
+                        <span aria-hidden="true">🌱</span>
                         <h3>Personal Growth</h3>
                         <p>Become your best self</p>
                     </a>
@@ -142,19 +148,19 @@
         </section>
 
         <!-- FEATURED BOOKS -->
-        <section class="section featured-section">
+        <section class="section featured-section" aria-labelledby="featured-heading">
             <div class="container">
 
                 <div class="section-heading">
                     <div>
                         <span class="eyebrow">A WORLD OF KNOWLEDGE</span>
-                        <h2>Discover Great Books</h2>
+                        <h2 id="featured-heading">Discover Great Books</h2>
                         <p>Explore books and find something worth reading.</p>
                     </div>
                     <a href="search.html" class="text-link">Discover more →</a>
                 </div>
 
-                <div class="book-grid" id="featured-books">
+                <div class="book-grid" id="featured-books" aria-label="Featured books">
 
                     <div class="book-placeholder">
                         <div class="book-cover cover-green">The Power of Reading</div>
@@ -186,11 +192,11 @@
         </section>
 
         <!-- CALL TO ACTION -->
-        <section class="cta-section">
+        <section class="cta-section" aria-labelledby="cta-heading">
             <div class="container cta-content">
                 <div>
                     <span class="eyebrow">YOUR READING JOURNEY STARTS HERE</span>
-                    <h2>Every great journey begins with a book.</h2>
+                    <h2 id="cta-heading">Every great journey begins with a book.</h2>
                     <p>Discover books, save your favorites and keep track of your reading journey.</p>
                 </div>
                 <a href="search.html" class="cta-button">Explore Books</a>
@@ -201,8 +207,8 @@
 
     <footer class="site-footer">
         <div class="container footer-content">
-            <a href="index.html" class="logo footer-logo">
-                <span class="logo-icon">B</span>
+            <a href="index.html" class="logo footer-logo" aria-label="BookNest homepage">
+                <span class="logo-icon" aria-hidden="true">B</span>
                 <span>Book<span class="logo-highlight">Nest</span></span>
             </a>
 

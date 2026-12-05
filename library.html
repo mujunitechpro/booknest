@@ -20,30 +20,38 @@
 </head>
 
 <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
     <header class="site-header">
         <div class="container header-content">
             <a href="index.html" class="logo">Book<span>Nest</span></a>
 
-            <nav id="main-nav" class="main-nav">
+            <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Toggle navigation"
+                aria-controls="main-nav" aria-expanded="false">
+                <span aria-hidden="true">☰</span>
+            </button>
+
+            <nav id="main-nav" class="main-nav" aria-label="Main navigation">
                 <a href="index.html">Home</a>
                 <a href="search.html">Discover</a>
-                <a href="library.html" class="active">My Library</a>
-                <button id="logout-button" class="logout-button">Logout</button>
+                <a href="library.html" class="active" aria-current="page">My Library</a>
+                <button type="button" id="logout-button" class="logout-button">
+                    Logout
+                </button>
             </nav>
-            <button id="menu-toggle" class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false">
-                ☰
-            </button>
         </div>
     </header>
 
-    <main class="container library-page">
-        <section class="library-heading">
+    <main id="main-content" class="container library-page">
+
+        <section class="library-heading" aria-labelledby="library-heading">
             <p class="eyebrow">YOUR PERSONAL READING SPACE</p>
-            <h1>My Library</h1>
+            <h1 id="library-heading">My Library</h1>
             <p>Organize your books and keep track of your reading journey.</p>
         </section>
 
-        <section class="library-summary">
+        <section class="library-summary" aria-label="Reading statistics">
+
             <div class="library-stat">
                 <h2 id="total-books">0</h2>
                 <p>Total Books</p>
@@ -63,13 +71,210 @@
                 <h2 id="completed-count">0</h2>
                 <p>Completed</p>
             </div>
+
+            <div class="library-stat">
+                <h2 id="completed-month-count">0</h2>
+                <p>Completed This Month</p>
+            </div>
+
+            <div class="library-stat">
+                <h2 id="completed-year-count">0</h2>
+                <p>Completed This Year</p>
+            </div>
+
+            <div class="library-stat">
+                <h2 id="completion-rate">0%</h2>
+                <p>Reading Completion Rate</p>
+            </div>
+
         </section>
 
-        <section class="library-books-section">
+        <section class="reading-activity-section" aria-labelledby="activity-heading">
+
+            <div class="section-heading">
+                <h2 id="activity-heading">Reading Activity</h2>
+                <p>Books completed over the last six months</p>
+            </div>
+
+            <div id="reading-activity-chart" class="reading-activity-chart" role="img"
+                aria-label="Chart showing books completed each month">
+                <p class="chart-message">Loading reading activity...</p>
+            </div>
+
+        </section>
+
+        <!-- READING STREAK TRACKER -->
+        <section class="reading-streak-section" aria-labelledby="streak-heading">
+
+            <div class="section-heading">
+                <h2 id="streak-heading">My Reading Streak</h2>
+                <p>Build a consistent reading habit, one day at a time.</p>
+            </div>
+
+            <div class="streak-statistics">
+
+                <div class="streak-card">
+                    <span class="streak-icon" aria-hidden="true">🔥</span>
+                    <h3 id="current-streak">0</h3>
+                    <p>Current Streak</p>
+                    <span>Consecutive days</span>
+                </div>
+
+                <div class="streak-card">
+                    <span class="streak-icon" aria-hidden="true">🏆</span>
+                    <h3 id="longest-streak">0</h3>
+                    <p>Longest Streak</p>
+                    <span>Personal record</span>
+                </div>
+
+            </div>
+
+            <div class="streak-action">
+                <button type="button" id="record-reading-today">
+                    I Read Today
+                </button>
+
+                <p id="reading-streak-message" role="status" aria-live="polite" aria-atomic="true">
+                    Record your reading activity to start your streak.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- READING CALENDAR -->
+        <section class="reading-calendar-section" aria-labelledby="calendar-heading">
+
+            <div class="section-heading">
+                <h2 id="calendar-heading">Reading Calendar</h2>
+                <p>Track your reading consistency throughout the year.</p>
+            </div>
+
+            <div class="calendar-header">
+
+                <button type="button" id="previous-month" class="calendar-nav-button" aria-label="Previous month">
+                    &#10094;
+                </button>
+
+                <h3 id="calendar-month-year">December 2026</h3>
+
+                <button type="button" id="next-month" class="calendar-nav-button" aria-label="Next month">
+                    &#10095;
+                </button>
+
+            </div>
+
+            <div class="reading-calendar">
+
+                <div class="calendar-weekdays" aria-label="Days of the week">
+                    <span>Sun</span>
+                    <span>Mon</span>
+                    <span>Tue</span>
+                    <span>Wed</span>
+                    <span>Thu</span>
+                    <span>Fri</span>
+                    <span>Sat</span>
+                </div>
+
+                <div id="calendar-days" class="calendar-days" aria-label="Monthly reading calendar">
+                    <p>Loading calendar...</p>
+                </div>
+
+            </div>
+
+            <div class="calendar-legend">
+                <span class="legend-item">
+                    <span class="legend-color reading-day" aria-hidden="true"></span>
+                    Reading day
+                </span>
+
+                <span class="legend-item">
+                    <span class="legend-color today-day" aria-hidden="true"></span>
+                    Today
+                </span>
+            </div>
+
+            <p id="calendar-message" role="status" aria-live="polite" aria-atomic="true">
+            </p>
+
+        </section>
+
+        <!-- MONTHLY READING GOALS -->
+        <section class="reading-goals-section" aria-labelledby="goals-heading">
+
+            <div class="reading-goals-heading">
+                <div>
+                    <p class="eyebrow">YOUR READING JOURNEY</p>
+                    <h2 id="goals-heading">Monthly Reading Goal</h2>
+                    <p>Set a target and track how many books you complete each month.</p>
+                </div>
+            </div>
+
+            <div class="reading-goals-card">
+
+                <div class="reading-goal-form">
+                    <label for="reading-goal-target">
+                        Monthly book target
+                    </label>
+
+                    <div class="reading-goal-input-group">
+                        <input type="number" id="reading-goal-target" min="1" max="100" step="1"
+                            placeholder="Enter your target">
+
+                        <button type="button" id="save-reading-goal">
+                            Save Goal
+                        </button>
+                    </div>
+
+                    <p id="reading-goal-message" role="status" aria-live="polite" aria-atomic="true">
+                    </p>
+                </div>
+
+                <div class="reading-goal-progress">
+
+                    <div class="reading-goal-progress-heading">
+                        <h3>This Month's Progress</h3>
+                        <p id="reading-goal-count">0 of 0 books completed</p>
+                    </div>
+
+                    <div class="reading-goal-progress-track" role="progressbar"
+                        aria-label="Monthly reading goal progress" aria-valuemin="0" aria-valuemax="100"
+                        aria-valuenow="0" aria-valuetext="0% completed" id="reading-goal-progress">
+
+                        <div id="reading-goal-progress-fill"></div>
+
+                    </div>
+
+                    <p id="reading-goal-percentage">0% completed</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- READING HISTORY -->
+        <section class="reading-history-section" aria-labelledby="history-heading">
+
+            <div class="reading-history-heading">
+                <p class="eyebrow">YOUR READING JOURNEY</p>
+                <h2 id="history-heading">Reading History</h2>
+                <p>Look back at the books you have completed.</p>
+            </div>
+
+            <div id="reading-history" class="reading-history-list" aria-label="Completed books history">
+                <p>Loading your reading history...</p>
+            </div>
+
+        </section>
+
+        <!-- MY BOOKS -->
+        <section class="library-books-section" aria-labelledby="my-books-heading">
+
             <div class="library-section-heading">
-                <h2>My Books</h2>
+                <h2 id="my-books-heading">My Books</h2>
 
                 <label for="status-filter">Filter by status:</label>
+
                 <select id="status-filter">
                     <option value="All">All Books</option>
                     <option value="Want to Read">Want to Read</option>
@@ -79,10 +284,13 @@
                 </select>
             </div>
 
-            <p id="library-message" aria-live="polite"></p>
+            <p id="library-message" role="status" aria-live="polite" aria-atomic="true">
+            </p>
 
             <div id="library-books" class="book-grid"></div>
+
         </section>
+
     </main>
 
     <footer class="site-footer">

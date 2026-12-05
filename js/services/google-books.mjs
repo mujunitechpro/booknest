@@ -5,8 +5,7 @@ export async function searchBooks(searchTerm) {
         return [];
     }
 
-    const url = `${OPEN_LIBRARY_API_URL}/search.json?q=${encodeURIComponent(searchTerm)}&limit=20`;
-
+    const url = `${OPEN_LIBRARY_API_URL}/search.json?q=${encodeURIComponent(searchTerm)}&limit=20&fields=key,title,author_name,first_sentence,cover_i,first_publish_year,subject`;
     try {
         const response = await fetch(url);
 
@@ -16,8 +15,11 @@ export async function searchBooks(searchTerm) {
 
         const data = await response.json();
 
+
         return (data.docs || []).map((book) => ({
             id: book.key,
+            firstPublishYear: book.first_publish_year || null,
+            subjects: book.subject || [],
             volumeInfo: {
                 title: book.title || "Untitled Book",
                 authors: book.author_name || ["Unknown Author"],
@@ -31,6 +33,7 @@ export async function searchBooks(searchTerm) {
                     : undefined
             }
         }));
+
     } catch (error) {
         console.error("Open Library search error:", error);
         throw error;

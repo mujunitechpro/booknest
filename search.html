@@ -20,43 +20,103 @@
 </head>
 
 <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
     <header class="site-header">
         <div class="container header-content">
             <a href="index.html" class="logo">Book<span>Nest</span></a>
 
-            <nav id="main-nav" class="main-nav">
+            <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Toggle navigation"
+                aria-controls="main-nav" aria-expanded="false">
+                <span aria-hidden="true">☰</span>
+            </button>
+
+            <nav id="main-nav" class="main-nav" aria-label="Main navigation">
                 <a href="index.html">Home</a>
-                <a href="search.html" class="active">Discover</a>
+                <a href="search.html" class="active" aria-current="page">Discover</a>
                 <a href="library.html">My Library</a>
             </nav>
-
-            <button id="menu-toggle" class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false">
-                ☰
-            </button>
         </div>
     </header>
 
-    <main>
-        <section class="search-page container">
+    <main id="main-content">
+        <section class="search-page container" aria-labelledby="search-heading">
+
             <div class="search-heading">
                 <p class="eyebrow">YOUR NEXT GREAT READ</p>
-                <h1>Discover Your Next Book</h1>
+                <h1 id="search-heading">Discover Your Next Book</h1>
                 <p>Search thousands of books and find something worth reading.</p>
             </div>
 
             <form id="book-search-form" class="book-search-form">
-                <input type="search" id="book-search-input" placeholder="Search by title, author, or subject..."
-                    aria-label="Search books" required>
+                <input type="search" id="book-search-input" name="search"
+                    placeholder="Search by title, author, or subject..."
+                    aria-label="Search books by title, author, or subject" required>
+
                 <button type="submit">Search Books</button>
             </form>
 
-            <p id="search-message" aria-live="polite">
+            <div class="search-filters" aria-label="Search filters">
+
+                <div class="filter-group">
+                    <label for="author-filter">Filter by author</label>
+                    <input type="text" id="author-filter" placeholder="Enter author name">
+                </div>
+
+                <div class="filter-group">
+                    <label for="category-filter">Filter by category</label>
+                    <select id="category-filter">
+                        <option value="all">All Categories</option>
+                        <option value="fiction">Fiction</option>
+                        <option value="science">Science</option>
+                        <option value="technology">Technology</option>
+                        <option value="business">Business</option>
+                        <option value="history">History</option>
+                        <option value="romance">Romance</option>
+                        <option value="education">Education</option>
+                        <option value="self-help">Self-Development</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="sort-filter">Sort results</label>
+                    <select id="sort-filter">
+                        <option value="relevance">Most relevant</option>
+                        <option value="title-asc">Title: A to Z</option>
+                        <option value="title-desc">Title: Z to A</option>
+                        <option value="newest">Newest publications</option>
+                        <option value="oldest">Oldest publications</option>
+                    </select>
+                </div>
+
+                <button type="button" id="clear-filters">
+                    Clear Filters
+                </button>
+            </div>
+
+            <p id="search-message" role="status" aria-live="polite" aria-atomic="true">
                 Enter a book title, author, or subject to get started.
             </p>
 
-            <section class="search-results-section">
+            <section class="search-results-section" aria-label="Book search results">
+
                 <div id="search-results" class="book-grid"></div>
+
+                <nav id="pagination" class="pagination" aria-label="Search results pages">
+                    <button type="button" id="previous-page" disabled>
+                        Previous
+                    </button>
+
+                    <span id="page-info" role="status" aria-live="polite">
+                        Page 1
+                    </span>
+
+                    <button type="button" id="next-page" disabled>
+                        Next
+                    </button>
+                </nav>
             </section>
+
         </section>
     </main>
 
