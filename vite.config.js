@@ -12,7 +12,9 @@ export default defineConfig({
                 details: resolve(__dirname, "details.html"),
                 library: resolve(__dirname, "library.html"),
                 login: resolve(__dirname, "login.html"),
-                register: resolve(__dirname, "register.html")
+                register: resolve(__dirname, "register.html"),
+                forgotPassword: resolve(__dirname, "forgot-password.html"),
+                resetPassword: resolve(__dirname, "reset-password.html")
             }
         }
     }

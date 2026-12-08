@@ -21,23 +21,23 @@
 
 <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
+<header class="site-header">
+    <div class="container navbar">
 
-    <header class="site-header">
-        <div class="container header-content">
-            <a href="index.html" class="logo">Book<span>Nest</span></a>
+        <a href="index.html" class="logo" aria-label="BookNest homepage">
+            <img src="images/booknest-logo.png" alt="BookNest — Discover. Organize. Read." class="logo-image">
+        </a>
 
-            <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Toggle navigation"
-                aria-controls="main-nav" aria-expanded="false">
-                <span aria-hidden="true">☰</span>
-            </button>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open navigation menu"
+            aria-controls="main-nav" aria-expanded="false">
+            <span aria-hidden="true">☰</span>
+        </button>
 
-            <nav id="main-nav" class="main-nav" aria-label="Main navigation">
-                <a href="index.html">Home</a>
-                <a href="search.html" class="active" aria-current="page">Discover</a>
-                <a href="library.html">My Library</a>
-            </nav>
-        </div>
-    </header>
+        <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+        </nav>
+
+    </div>
+</header>
 
     <main id="main-content">
         <section class="search-page container" aria-labelledby="search-heading">

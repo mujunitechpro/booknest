@@ -57,3 +57,28 @@ export async function getCurrentUser() {
 export function listenToAuthChanges(callback) {
     return supabase.auth.onAuthStateChange(callback);
 }
+
+export async function sendPasswordResetEmail(email) {
+    const { data, error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: "https://booknest-aw52.onrender.com/reset-password.html"
+    });
+
+    if (error) {
+        throw error;
+    }
+
+    return data;
+}
+
+// Update the user's password
+export async function updateUserPassword(newPassword) {
+    const { data, error } = await supabase.auth.updateUser({
+        password: newPassword
+    });
+
+    if (error) {
+        throw error;
+    }
+
+    return data;
+}
