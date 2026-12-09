@@ -104,3 +104,30 @@ if (
         }
     });
 }
+
+
+// Show or hide registration passwords
+const passwordToggleButtons = document.querySelectorAll(".toggle-password");
+
+passwordToggleButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+        const passwordId = button.getAttribute("aria-controls");
+        const passwordField = document.getElementById(passwordId);
+
+        if (!passwordField) return;
+
+        const isPasswordHidden = passwordField.type === "password";
+
+        passwordField.type = isPasswordHidden ? "text" : "password";
+
+        button.setAttribute(
+            "aria-label",
+            isPasswordHidden ? "Hide password" : "Show password"
+        );
+
+        button.setAttribute(
+            "aria-pressed",
+            String(isPasswordHidden)
+        );
+    });
+});

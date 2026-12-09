@@ -1,3 +1,4 @@
+
 import { loginUser } from "./services/auth.mjs";
 import "./Navigation.mjs";
 
@@ -9,17 +10,23 @@ const loginButton = document.querySelector("#login-button");
 
 const currentYear = document.querySelector("#current-year");
 
-// Update footer year
+// =========================================
+// UPDATE FOOTER YEAR
+// =========================================
+
 if (currentYear) {
     currentYear.textContent = new Date().getFullYear();
 }
 
-// Check that required login elements exist
+// =========================================
+// HANDLE LOGIN
+// =========================================
+
 if (!loginForm || !emailInput || !passwordInput || !message || !loginButton) {
     console.error("Login form elements could not be found.");
+
 } else {
 
-    // Handle login
     loginForm.addEventListener("submit", async (event) => {
         event.preventDefault();
 
@@ -28,13 +35,12 @@ if (!loginForm || !emailInput || !passwordInput || !message || !loginButton) {
 
         message.textContent = "";
 
-        // Validate required fields
         if (!email || !password) {
-            message.textContent = "Please enter both your email and password.";
+            message.textContent =
+                "Please enter both your email and password.";
             return;
         }
 
-        // Prevent repeated submissions
         loginButton.disabled = true;
         loginButton.textContent = "Logging in...";
 
@@ -43,7 +49,8 @@ if (!loginForm || !emailInput || !passwordInput || !message || !loginButton) {
         try {
             await loginUser(email, password);
 
-            message.textContent = "Login successful! Welcome to BookNest.";
+            message.textContent =
+                "Login successful! Welcome to BookNest.";
 
             redirectScheduled = true;
 
@@ -54,8 +61,17 @@ if (!loginForm || !emailInput || !passwordInput || !message || !loginButton) {
         } catch (error) {
             console.error("Login error:", error);
 
+            // Redirect suspended users to the support page.
+            if (error.code === "ACCOUNT_SUSPENDED") {
+                redirectScheduled = true;
+
+                window.location.href = "suspended-account.html";
+                return;
+            }
+
             message.textContent =
-                error.message || "Login failed. Please check your details.";
+                error.message ||
+                "Login failed. Please check your details.";
 
         } finally {
             if (!redirectScheduled) {
@@ -63,5 +79,32 @@ if (!loginForm || !emailInput || !passwordInput || !message || !loginButton) {
                 loginButton.textContent = "Log In";
             }
         }
+    });
+}
+
+// =========================================
+// SHOW OR HIDE PASSWORD
+// =========================================
+
+const togglePasswordButton =
+    document.querySelector(".toggle-password");
+
+if (togglePasswordButton && passwordInput) {
+    togglePasswordButton.addEventListener("click", () => {
+        const isPasswordHidden =
+            passwordInput.type === "password";
+
+        passwordInput.type =
+            isPasswordHidden ? "text" : "password";
+
+        togglePasswordButton.setAttribute(
+            "aria-label",
+            isPasswordHidden ? "Hide password" : "Show password"
+        );
+
+        togglePasswordButton.setAttribute(
+            "aria-pressed",
+            String(isPasswordHidden)
+        );
     });
 }

@@ -16,19 +16,19 @@
 
     <header class="site-header">
         <div class="header-container">
-    
+
             <a href="index.html" class="logo" aria-label="BookNest homepage">
                 <img src="images/booknest-logo.png" alt="BookNest — Discover. Organize. Read." class="logo-image">
             </a>
-    
+
             <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Toggle navigation"
                 aria-controls="main-nav" aria-expanded="false">
                 <span aria-hidden="true">☰</span>
             </button>
-    
+
             <nav id="main-nav" class="main-nav" aria-label="Main navigation">
             </nav>
-    
+
         </div>
     </header>
 
@@ -49,8 +49,16 @@
 
                 <div class="form-group">
                     <label for="password">Password</label>
-                    <input type="password" id="password" name="password" placeholder="Enter your password"
-                        autocomplete="current-password" aria-required="true" required>
+
+                    <div class="password-input-wrapper">
+                        <input type="password" id="password" name="password" placeholder="Enter your password"
+                            autocomplete="current-password" aria-required="true" required>
+
+                        <button type="button" class="toggle-password" aria-label="Show password" aria-controls="password"
+                            aria-pressed="false">
+                            <span class="eye-icon" aria-hidden="true">👁</span>
+                        </button>
+                    </div>
                 </div>
 
                 <div class="forgot-password-link">

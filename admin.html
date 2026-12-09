@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BookNest private administration dashboard">
+    <title>Admin Dashboard | BookNest</title>
+
+    <link rel="stylesheet" href="./css/admin.css">
+    <script type="module" src="./js/admin.mjs"></script>
+</head>
+
+<body>
+
+    <div id="admin-loading">
+        <p>Verifying administrator access...</p>
+    </div>
+
+    <main id="admin-dashboard" hidden>
+
+        <div class="admin-layout">
+
+            <!-- SIDEBAR -->
+            <aside class="admin-sidebar">
+
+                <div class="admin-brand">
+                    <a href="index.html" class="admin-brand-logo" aria-label="BookNest homepage">
+                        <img src="images/booknest-logo.png" alt="BookNest — Discover. Organize. Read." class="admin-logo-image">
+                    </a>
+
+                    <div class="admin-brand-label">
+                        <span>ADMINISTRATION</span>
+                    </div>
+                </div>
+
+                <nav class="admin-navigation">
+
+                    <p class="nav-section-label">WORKSPACE</p>
+
+                    <a href="#overview" class="admin-nav-link active">
+                        <span>▦</span> Overview
+                    </a>
+
+                    <a href="#users" class="admin-nav-link">
+                        <span>♙</span> Users
+                    </a>
+
+                    <a href="#books" class="admin-nav-link">
+                        <span>▤</span> Books
+                    </a>
+
+                    <p class="nav-section-label">INSIGHTS</p>
+
+                    <a href="#activity" class="admin-nav-link">
+                        <span>◷</span> Reading Activity
+                    </a>
+
+                    <a href="#goals" class="admin-nav-link">
+                        <span>◎</span> Reading Goals
+                    </a>
+
+                    <a href="#reports" class="admin-nav-link">
+                        <span>▥</span> Reports
+                    </a>
+
+                </nav>
+
+                <!-- FOUNDER CREDIT -->
+                <footer class="admin-footer">
+                    <p class="founder-label">Founder & Developer</p>
+
+                    <p class="founder-name">mujunitechpro</p>
+
+                    <p class="founder-note">
+                        Building BookNest with a passion for technology and reading.
+                    </p>
+
+                    <span class="founder-link-placeholder">
+                        Profile link coming soon
+                    </span>
+                </footer>
+
+            </aside>
+
+            <!-- MAIN CONTENT -->
+            <section class="admin-main">
+
+                <header class="admin-topbar">
+
+                    <div>
+                        <span class="admin-page-label">ADMINISTRATION</span>
+                        <h1>Dashboard Overview</h1>
+                    </div>
+
+                    <div class="admin-account">
+                        <label for="admin-photo-upload" class="admin-avatar" title="Change profile photo">
+                            <span id="admin-avatar-placeholder">B</span>
+                            <img id="admin-profile-photo" src="" alt="Administrator profile photo" hidden>
+                        </label>
+
+                        <input type="file" id="admin-photo-upload" accept="image/*" hidden>
+
+                        <div>
+                            <strong>Administrator</strong>
+                            <span>BookNest Owner</span>
+                        </div>
+                    </div>
+
+                </header>
+
+                <div class="admin-content">
+
+                    <div class="welcome-section">
+
+                        <div>
+                            <h2>Welcome to BookNest Admin</h2>
+                            <p>
+                                Here's what's happening across your reading community.
+                            </p>
+                        </div>
+
+                        <span class="admin-date" id="admin-date"></span>
+
+                    </div>
+
+                    <!-- STATISTICS -->
+                    <section class="stats-grid">
+
+                        <article class="stat-card blue-card">
+                            <span class="stat-label">Total Users</span>
+                            <h3 id="total-users">--</h3>
+                            <p>Registered readers</p>
+                        </article>
+
+                        <article class="stat-card orange-card">
+                            <span class="stat-label">Saved Books</span>
+                            <h3 id="total-books">--</h3>
+                            <p>Books in user libraries</p>
+                        </article>
+
+                        <article class="stat-card red-card">
+                            <span class="stat-label">Completed Books</span>
+                            <h3 id="completed-books">--</h3>
+                            <p>Books marked completed</p>
+                        </article>
+
+                        <article class="stat-card gold-card">
+                            <span class="stat-label">Reading Goals</span>
+                            <h3 id="total-goals">--</h3>
+                            <p>Monthly reading goals</p>
+                        </article>
+
+                    </section>
+
+                    <!-- DASHBOARD PANELS -->
+                    <section class="dashboard-panels">
+
+                        <article class="admin-panel">
+                            <h3>Reading Community</h3>
+                            <p>Monitor how readers engage with BookNest.</p>
+
+                            <div id="community-summary">
+                                Statistics will appear here.
+                            </div>
+                        </article>
+
+                        <article class="admin-panel">
+                            <h3>Recent Activity</h3>
+                            <p>Stay informed about reading activity.</p>
+
+<div id="recent-activity" class="recent-activity-list">
+    <p class="activity-empty">Loading recent activity...</p>
+</div>
+                        </article>
+
+                    </section>
+
+                <!-- USER MANAGEMENT -->
+                <section class="admin-panel user-management-section" id="users">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>User Management</h2>
+                            <p>View and manage registered BookNest readers.</p>
+                        </div>
+
+                        <span id="user-count-label">Loading users...</span>
+                    </div>
+
+                    <div class="user-management-toolbar">
+                        <input type="search" id="user-search" placeholder="Search by name or email..." aria-label="Search users" />
+                    </div>
+
+                    <div class="user-table-wrapper">
+                        <table class="user-table">
+                            <thead>
+                                <tr>
+                                    <th>USER</th>
+                                    <th>EMAIL ADDRESS</th>
+                                    <th>ROLE</th>
+                                    <th>REGISTERED</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="users-table-body">
+                                <tr>
+                                    <td colspan="4">Loading registered users...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </section>
+
+
+                <!-- =========================================
+                     BOOK MANAGEMENT
+                ========================================= -->
+
+                <section class="admin-panel book-management-section" id="books">
+
+                    <div class="section-heading">
+                        <div>
+                            <h2>Book Management</h2>
+                            <p>Monitor books saved across reader libraries.</p>
+                        </div>
+
+                        <span id="book-count-label">Loading books...</span>
+                    </div>
+
+                    <div class="user-management-toolbar">
+                        <input type="search" id="book-search" placeholder="Search by book title or reader..."
+                            aria-label="Search books" />
+                    </div>
+
+                    <div class="user-table-wrapper">
+                        <table class="user-table">
+                            <thead>
+                                <tr>
+                                    <th>BOOK TITLE</th>
+                                    <th>READER</th>
+                                    <th>READING STATUS</th>
+                                    <th>DATE ADDED</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="books-table-body">
+                                <tr>
+                                    <td colspan="4">Loading saved books...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </section>
+
+<!-- =========================================
+     READING GOALS MANAGEMENT
+========================================= -->
+
+<section class="admin-panel goals-management-section" id="goals">
+
+    <div class="section-heading">
+        <div>
+            <h2>Reading Goals Management</h2>
+            <p>Monitor monthly reading targets set by BookNest readers.</p>
+        </div>
+
+        <span id="goal-count-label">Loading goals...</span>
+    </div>
+
+    <div class="user-management-toolbar">
+        <input type="search" id="goal-search" placeholder="Search by reader name..."
+            aria-label="Search reading goals" />
+    </div>
+
+    <div class="user-table-wrapper">
+        <table class="user-table">
+            <thead>
+                <tr>
+                    <th>READER</th>
+                    <th>GOAL MONTH</th>
+                    <th>TARGET BOOKS</th>
+                    <th>LAST UPDATED</th>
+                </tr>
+            </thead>
+
+            <tbody id="goals-table-body">
+                <tr>
+                    <td colspan="4">Loading reading goals...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+    <!-- =========================================
+         READING ACTIVITY MANAGEMENT
+    ========================================= -->
+
+    <section class="admin-panel activity-management-section" id="activity">
+
+        <div class="section-heading">
+            <div>
+                <h2>Reading Activity Management</h2>
+                <p>Monitor reading activity recorded by BookNest readers.</p>
+            </div>
+
+            <span id="activity-count-label">Loading activity...</span>
+        </div>
+
+        <div class="user-management-toolbar">
+            <input type="search" id="activity-search" placeholder="Search by reader name..."
+                aria-label="Search reading activity" />
+        </div>
+
+        <div class="user-table-wrapper">
+            <table class="user-table">
+                <thead>
+                    <tr>
+                        <th>READER</th>
+                        <th>ACTIVITY DATE</th>
+                        <th>RECORD CREATED</th>
+                    </tr>
+                </thead>
+
+                <tbody id="activity-table-body">
+                    <tr>
+                        <td colspan="3">Loading reading activity...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+<!-- =========================================
+     REPORTS & ANALYTICS
+========================================= -->
+
+<section class="admin-panel reports-section" id="reports">
+
+    <div class="section-heading">
+        <div>
+            <h2>Reports & Analytics</h2>
+            <p>Explore reading trends and community growth across BookNest.</p>
+        </div>
+    </div>
+
+    <!-- USER GROWTH -->
+    <div class="analytics-card">
+        <div class="analytics-card-heading">
+            <h3>User Registration Growth</h3>
+            <p>New reader registrations by month</p>
+        </div>
+
+        <div class="analytics-chart">
+            <canvas id="user-growth-chart"></canvas>
+        </div>
+    </div>
+
+    <!-- BOOK STATISTICS -->
+    <div class="analytics-grid">
+
+        <div class="analytics-card">
+            <div class="analytics-card-heading">
+                <h3>Reading Status</h3>
+                <p>Distribution of saved books</p>
+            </div>
+
+            <div class="analytics-chart">
+                <canvas id="reading-status-chart"></canvas>
+            </div>
+        </div>
+
+        <div class="analytics-card">
+            <div class="analytics-card-heading">
+                <h3>Monthly Reading Activity</h3>
+                <p>Recorded reading activity by month</p>
+            </div>
+
+            <div class="analytics-chart">
+                <canvas id="monthly-activity-chart"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- READING GOALS -->
+    <div class="analytics-card">
+        <div class="analytics-card-heading">
+            <h3>Monthly Reading Goals</h3>
+            <p>Total books targeted by readers each month</p>
+        </div>
+
+        <div class="analytics-chart">
+            <canvas id="monthly-goals-chart"></canvas>
+        </div>
+    </div>
+
+</section>
+
+                    </div>
+
+                    </section>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

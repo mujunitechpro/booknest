@@ -14,7 +14,8 @@ export default defineConfig({
                 login: resolve(__dirname, "login.html"),
                 register: resolve(__dirname, "register.html"),
                 forgotPassword: resolve(__dirname, "forgot-password.html"),
-                resetPassword: resolve(__dirname, "reset-password.html")
+                resetPassword: resolve(__dirname, "reset-password.html"),
+                admin: resolve(__dirname, "admin.html")
             }
         }
     }

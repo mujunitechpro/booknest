@@ -109,8 +109,8 @@ img {
 
 .logo-image {
     display: block;
-    width: 190px;
-    height: 65px;
+    width: 230px;
+    height: 82px;
     object-fit: contain;
     object-position: left center;
 }
@@ -2166,12 +2166,10 @@ textarea:focus-visible {
 }
 
 /* MOBILE PHONES */
-
 @media (max-width: 600px) {
-
     .logo-image {
-        width: 155px;
-        height: 55px;
+        width: 180px;
+        height: 65px;
     }
 
     .navbar,
@@ -2634,4 +2632,42 @@ textarea:focus-visible {
 
 .site-footer a:hover {
     color: var(--gold);
+}
+
+/* PASSWORD SHOW / HIDE */
+
+.password-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-input-wrapper input {
+    width: 100%;
+    padding-right: 3.2rem;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 6px;
+    color: var(--navy);
+    font-size: 1.1rem;
+    line-height: 1;
+    z-index: 2;
+}
+
+.toggle-password:hover {
+    color: var(--peach);
+}
+
+.toggle-password:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+    border-radius: 5px;
 }
