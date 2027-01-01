@@ -1,0 +1,111 @@
+/* =====================================
+   BOOKNEST READER
+===================================== */
+
+.reader-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 5%;
+    background: #183653;
+    color: #ffffff;
+}
+
+.reader-logo {
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.back-to-library {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.back-to-library:hover {
+    text-decoration: underline;
+}
+
+.reader-main {
+    width: min(1200px, 94%);
+    margin: 35px auto;
+}
+
+.reader-book-information {
+    margin-bottom: 24px;
+}
+
+.reader-book-information h1 {
+    color: #183653;
+    margin-bottom: 8px;
+}
+
+#reader-author {
+    color: #547A9D;
+}
+
+#reader-message {
+    color: #555;
+    margin-top: 12px;
+}
+
+.book-viewer-section {
+    width: 100%;
+    min-height: 650px;
+    background: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#book-reader {
+    width: 100%;
+    min-height: 650px;
+}
+
+#book-reader iframe {
+    display: block;
+    width: 100%;
+    height: 750px;
+    border: none;
+}
+
+#book-reader a {
+    display: inline-block;
+    margin: 24px;
+    color: #183653;
+    font-weight: 600;
+}
+
+.reader-footer {
+    padding: 24px;
+    text-align: center;
+    background: #183653;
+    color: #ffffff;
+    margin-top: 40px;
+}
+
+@media (max-width: 600px) {
+    .reader-header {
+        padding: 15px 4%;
+    }
+
+    .reader-logo {
+        font-size: 1.2rem;
+    }
+
+    .reader-main {
+        margin: 22px auto;
+    }
+
+    .book-viewer-section,
+    #book-reader {
+        min-height: 500px;
+    }
+
+    #book-reader iframe {
+        height: 600px;
+    }
+}

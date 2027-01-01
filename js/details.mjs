@@ -101,6 +101,27 @@ async function displayBook(book) {
         : "No subjects available.";
 
     // ==========================================
+    // READ BOOK
+    // ==========================================
+
+    const readButton = document.createElement("button");
+    readButton.classList.add("save-book-button");
+    readButton.textContent = "Read Book";
+
+    readButton.addEventListener("click", () => {
+        if (!book.id || !/^\/works\/[^/]+$/.test(book.id)) {
+            detailsMessage.textContent =
+                "Unable to open this book. Its identifier is invalid.";
+            return;
+        }
+
+        const readerUrl =
+            `reader.html?work=${encodeURIComponent(book.id)}`;
+
+        window.location.href = readerUrl;
+    });
+
+    // ==========================================
     // SAVE TO MY LIBRARY
     // ==========================================
 
@@ -155,7 +176,6 @@ async function displayBook(book) {
     favoriteButton.classList.add("save-book-button");
     favoriteButton.textContent = "♡ Add to Favorites";
 
-    // Only retrieve favorite status for logged-in users
     try {
         const user = await getCurrentUser();
 
@@ -219,7 +239,10 @@ async function displayBook(book) {
         }
     });
 
-    // Add all elements to the page
+    // ==========================================
+    // ADD ELEMENTS TO THE PAGE
+    // ==========================================
+
     information.append(
         title,
         author,
@@ -228,6 +251,7 @@ async function displayBook(book) {
         description,
         subjectsHeading,
         subjects,
+        readButton,
         saveButton,
         favoriteButton
     );
